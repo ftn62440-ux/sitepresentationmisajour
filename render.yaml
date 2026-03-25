@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: zyra-back
+    env: java
+    buildCommand: "./gradlew shadowJar"
+    startCommand: "java -jar build/libs/zyra-back-1.0.0-all.jar"
+    envVars:
+      - key: ADMIN_ROLE
+        value: "1475227023315173669"
+        sync: false
+    autoDeploy: true

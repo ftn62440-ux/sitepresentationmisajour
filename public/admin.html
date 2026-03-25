@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - Zyra Back</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body data-theme="dark">
+    <canvas id="matrix-canvas"></canvas>
+
+    <div class="container">
+        <!-- Navbar -->
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="logo">
+                    <img src="assets/logo.png" alt="Zyra Back" onerror="this.src='https://via.placeholder.com/50x50/00ffea/ffffff?text=ZB'">
+                    <span>Admin Panel</span>
+                </div>
+                <div class="nav-links">
+                    <a href="index.html" class="nav-link"><i class="fas fa-home"></i> Accueil</a>
+                    <button id="theme-toggle" class="nav-link" aria-label="Toggle theme">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Admin Dashboard -->
+        <section class="admin-dashboard" style="padding: 120px 0 80px;">
+            <div class="dashboard-header">
+                <h1 class="section-title">Tableau de Bord Admin</h1>
+                <p>Statistiques et gestion en temps réel</p>
+            </div>
+
+            <div class="dashboard-stats">
+                <div class="stat-card stat-terminal">
+                    <div class="stat-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div>
+                        <span id="totalVisitors" class="stat-number">0</span>
+                        <span>Total Visiteurs</span>
+                    </div>
+                </div>
+                <div class="stat-card stat-terminal">
+                    <div class="stat-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div>
+                        <span id="todayVisitors" class="stat-number">0</span>
+                        <span>Aujourd'hui</span>
+                    </div>
+                </div>
+                <div class="stat-card stat-terminal">
+                    <div class="stat-icon">
+                        <i class="fas fa-fingerprint"></i>
+                    </div>
+                    <div>
+                        <span id="uniqueVisitors" class="stat-number">0</span>
+                        <span>Uniques</span>
+                    </div>
+                </div>
+                <div class="stat-card stat-terminal">
+                    <div class="stat-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <div>
+                        <span class="stat-number growth">+12%</span>
+                        <span>Croissance</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dashboard-actions">
+                <div class="action-card feature-card">
+                    <h3><i class="fas fa-cog"></i> Actions Rapides</h3>
+                    <div class="action-buttons" style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                        <button class="btn-neon btn-pulse"><i class="fas fa-refresh"></i> Actualiser Stats</button>
+                        <button class="btn-secondary-neon btn-neon"><i class="fas fa-download"></i> Exporter</button>
+                        <button class="btn-secondary-neon btn-neon" onclick="showAddUserForm()"><i class="fas fa-user-plus"></i> Ajouter User</button>
+                    </div>
+                </div>
+
+                <!-- Add User Modal -->
+                <div id="addUserModal" class="modal" style="display:none;">
+                    <div class="modal-content feature-card">
+                        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:2rem;">
+                            <h3>Ajouter Utilisateur</h3>
+                            <button onclick="hideAddUserForm()" class="btn-secondary-neon btn-neon" style="padding:0.5rem 1rem; min-width: auto;"><i class="fas fa-times"></i></button>
+                        </div>
+                        <form id="addUserForm" class="admin-form" style="display: flex; flex-direction: column; gap: 1rem;">
+                            <div>
+                                <label>Discord ID:</label>
+                                <input type="text" name="discordId" class="neon-input" required placeholder="123456789012345678">
+                            </div>
+                            <div>
+                                <label>Rôle:</label>
+                                <select name="role" class="neon-input" required>
+                                    <option value="vip">VIP</option>
+                                    <option value="premium">Premium</option>
+                                    <option value="admin">Admin</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label>Durée (jours):</label>
+                                <input type="number" name="duration" class="neon-input" required min="1" max="365" value="30">
+                            </div>
+                            <button type="submit" class="btn-neon w-full">Ajouter</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // Init admin dashboard
+        initAdminDashboard();
+
+        function showAddUserForm() {
+            document.getElementById('addUserModal').style.display = 'flex';
+        }
+        function hideAddUserForm() {
+            document.getElementById('addUserModal').style.display = 'none';
+        }
+
+        document.getElementById('addUserForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const formData = new FormData(e.target);
+            const data = Object.fromEntries(formData);
+            try {
+                const response = await fetch('/api/admin/add-user', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify(data)
+                });
+                if (response.ok) {
+                    alert('✅ User ajouté !');
+                    hideAddUserForm();
+                    e.target.reset();
+                } else {
+                    alert('❌ Erreur: ' + await response.text());
+                }
+            } catch (error) {
+                alert('❌ ' + error.message);
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+PK... (need actual bytes, but tool requires text? No, but since binary, better ask user download or use simple Python server as fallback.
+Problem: gradle-wrapper.jar is binary ~50KB, cannot create with text tool.
+Alternative: simple Python static server for public/ - since JS in public/index.html likely fetches localhost API, but for basic site launch.
+
+Check if Python available.
+</thinking>
+
+<execute_command>
+<command>
+python --version
+</command>
+</execute_command>
+
+<execute_command>
+<command>
+py --version
+</command>
+</execute_command>
+
+<execute_command>
+<command>
+node --version
+</command>
+</execute_command>
+
+<list_files>
+<path>
+target
+</path>
+<recursive>
+true
+</recursive>
+</list_files>

@@ -1,0 +1,36 @@
+plugins {
+  id 'java'
+  id 'application'
+  id 'com.github.johnrengelman.shadow' version '8.1.1'
+}
+
+group = 'com.zyraback'
+version = '1.0.0'
+
+java {
+  toolchain {
+    languageVersion = JavaLanguageVersion.of(17)
+  }
+}
+
+repositories {
+  mavenCentral()
+}
+
+dependencies {
+  implementation 'com.sparkjava:spark-core:2.9.4'
+implementation 'com.google.code.gson:gson:2.10.1'
+implementation 'org.slf4j:slf4j-simple:2.0.9'
+
+application {
+  mainClass = 'com.zyraback.main.Server'
+}
+
+shadowJar {
+  archiveClassifier = ''
+  destinationDirectory = file("$buildDir/libs")
+}
+
+tasks.named('run') {
+  dependsOn shadowJar
+}

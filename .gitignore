@@ -1,0 +1,7 @@
+target/
+*.log
+.env
+stats.json
+.DS_Store
+.idea/
+*.iml

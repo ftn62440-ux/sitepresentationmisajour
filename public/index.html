@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zyra Back - Discord Premium</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body data-theme="dark">
+    <canvas id="matrix-canvas"></canvas>
+
+    <div class="container">
+        <!-- Navbar -->
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="logo">
+                    <img src="assets/logo.png" alt="Zyra Back" onerror="this.src='https://via.placeholder.com/50x50/00ffea/ffffff?text=ZB'">
+                    <span>Zyra Back</span>
+                </div>
+                <div class="nav-links">
+                    <a href="#features" class="nav-link">Fonctionnalités</a>
+                    <a href="#about" class="nav-link">À propos</a>
+                    <button id="theme-toggle" class="nav-link" aria-label="Toggle theme" title="Changer le thème">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <a href="admin.html?role=1475227023315173669" class="nav-link admin-btn">Admin <i class="fas fa-lock"></i></a>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-content">
+                <h1 class="hero-title glitch">
+                    <span>Zyra Back</span>
+                    <span class="subtitle">Le meilleur serveur Discord</span>
+                </h1>
+                <p class="hero-desc">Rejoins notre communauté premium pour des expériences uniques ! 🎮✨</p>
+                <div class="cta-buttons">
+                    <a href="https://discord.gg/u8rnEbhFJE" class="btn-neon btn-pulse">
+                        <i class="fab fa-discord"></i> Rejoindre le serveur
+                    </a>
+                    <a href="#features" class="btn-secondary-neon btn-neon">
+                        <i class="fas fa-rocket"></i> Découvrir
+                    </a>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat-terminal">
+                        <span class="stat-number skeleton" data-target="5000">0</span>
+                        <span>Membres</span>
+                    </div>
+                    <div class="stat-terminal">
+                        <span class="stat-number skeleton" data-target="24">0</span>
+                        <span>En ligne</span>
+                    </div>
+                    <div class="stat-terminal">
+                        <span class="stat-number skeleton" data-target="150">0</span>
+                        <span>Événements</span>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-discord">
+                <div class="discord-card">
+                    <i class="fab fa-discord discord-icon"></i>
+                    <h3>Prêt à rejoindre ?</h3>
+                    <p>Clique sur le bouton ci-dessus pour être redirigé instantanément !</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features -->
+        <section id="features" class="features">
+            <h2 class="section-title">Fonctionnalités Premium</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-crown"></i>
+                    </div>
+                    <h3>Rôles Exclusifs</h3>
+                    <p>Obtiens des rôles spéciaux et montre ton statut VIP !</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>Communauté Active</h3>
+                    <p>Des milliers de membres actifs 24/7 !</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-gamepad"></i>
+                    </div>
+                    <h3>Événements Gaming</h3>
+                    <p>Tournois et giveaways réguliers !</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <h3>Support 24/7</h3>
+                    <p>Équipe de modération réactive !</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials -->
+        <section id="testimonials" class="testimonials">
+            <h2 class="section-title">Ce que disent nos membres</h2>
+            <div class="testimonials-grid features-grid">
+                <div class="testimonial-card feature-card">
+                    <div class="stars-rating">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p>"Meilleur serveur Discord que j'ai jamais vu ! Communauté incroyable."</p>
+                    <div class="author">@Player1</div>
+                </div>
+                <div class="testimonial-card feature-card">
+                    <div class="stars-rating">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
+                    </div>
+                    <p>"Événements réguliers et modération parfaite. Recommandé !"</p>
+                    <div class="author">@GamerPro</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <p>&copy; 2024 Zyra Back. Tous droits réservés.</p>
+                <div class="social-links">
+                    <a href="https://discord.gg/u8rnEbhFJE"><i class="fab fa-discord"></i></a>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
